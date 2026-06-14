@@ -1,0 +1,368 @@
+{
+  "categories": [
+    {
+      "id": "files",
+      "name_de": "Dateisystem",
+      "name_en": "File system",
+      "commands": [
+        {
+          "name": "ls",
+          "syntax": "ls [Optionen] [Pfad]",
+          "description_de": "Listet Verzeichnisinhalte auf.",
+          "description_en": "Lists directory contents.",
+          "example": "ls -lah ~"
+        },
+        {
+          "name": "cd",
+          "syntax": "cd [Pfad]",
+          "description_de": "Wechselt das aktuelle Verzeichnis.",
+          "description_en": "Changes the current directory.",
+          "example": "cd /var/log"
+        },
+        {
+          "name": "cp",
+          "syntax": "cp [Optionen] Quelle Ziel",
+          "description_de": "Kopiert Dateien oder Verzeichnisse.",
+          "description_en": "Copies files or directories.",
+          "example": "cp -r src/ dst/"
+        },
+        {
+          "name": "mv",
+          "syntax": "mv Quelle Ziel",
+          "description_de": "Verschiebt oder benennt Dateien/Verzeichnisse um.",
+          "description_en": "Moves or renames files/directories.",
+          "example": "mv alt.txt neu.txt"
+        },
+        {
+          "name": "rm",
+          "syntax": "rm [Optionen] Datei",
+          "description_de": "Löscht Dateien oder Verzeichnisse.",
+          "description_en": "Deletes files or directories.",
+          "example": "rm -rf build/"
+        },
+        {
+          "name": "find",
+          "syntax": "find [Pfad] [Ausdruck]",
+          "description_de": "Durchsucht Verzeichnisbäume nach Dateien.",
+          "description_en": "Searches directory trees for files.",
+          "example": "find . -name '*.log' -mtime -7"
+        },
+        {
+          "name": "mkdir",
+          "syntax": "mkdir [-p] Verzeichnis",
+          "description_de": "Erstellt Verzeichnisse, mit -p auch fehlende Elternverzeichnisse.",
+          "description_en": "Creates directories, with -p also missing parent directories.",
+          "example": "mkdir -p a/b/c"
+        },
+        {
+          "name": "du",
+          "syntax": "du [Optionen] [Pfad]",
+          "description_de": "Zeigt den belegten Plattenplatz von Dateien/Verzeichnissen an.",
+          "description_en": "Shows disk usage of files/directories.",
+          "example": "du -sh */"
+        },
+        {
+          "name": "df",
+          "syntax": "df [Optionen]",
+          "description_de": "Zeigt freien und belegten Speicherplatz auf Dateisystemen an.",
+          "description_en": "Shows free and used space on filesystems.",
+          "example": "df -h"
+        },
+        {
+          "name": "ln",
+          "syntax": "ln [-s] Ziel Linkname",
+          "description_de": "Erstellt (mit -s symbolische) Links auf Dateien.",
+          "description_en": "Creates (with -s symbolic) links to files.",
+          "example": "ln -s /opt/app/bin/app /usr/local/bin/app"
+        }
+      ]
+    },
+    {
+      "id": "processes",
+      "name_de": "Prozesse",
+      "name_en": "Processes",
+      "commands": [
+        {
+          "name": "ps",
+          "syntax": "ps [Optionen]",
+          "description_de": "Zeigt eine Momentaufnahme laufender Prozesse an.",
+          "description_en": "Shows a snapshot of running processes.",
+          "example": "ps aux | grep firefox"
+        },
+        {
+          "name": "top",
+          "syntax": "top",
+          "description_de": "Interaktive Echtzeit-Übersicht über Prozesse und Ressourcen.",
+          "description_en": "Interactive real-time overview of processes and resources.",
+          "example": "top"
+        },
+        {
+          "name": "kill",
+          "syntax": "kill [-Signal] PID",
+          "description_de": "Sendet ein Signal (Standard: TERM) an einen Prozess.",
+          "description_en": "Sends a signal (default: TERM) to a process.",
+          "example": "kill -9 1234"
+        },
+        {
+          "name": "killall",
+          "syntax": "killall [Optionen] Name",
+          "description_de": "Beendet alle Prozesse mit dem angegebenen Namen.",
+          "description_en": "Terminates all processes with the given name.",
+          "example": "killall firefox"
+        },
+        {
+          "name": "jobs",
+          "syntax": "jobs [Optionen]",
+          "description_de": "Listet die Hintergrundjobs der aktuellen Shell auf.",
+          "description_en": "Lists the background jobs of the current shell.",
+          "example": "jobs -l"
+        },
+        {
+          "name": "nohup",
+          "syntax": "nohup Befehl &",
+          "description_de": "Führt einen Befehl aus, der ein Logout der Shell überlebt.",
+          "description_en": "Runs a command that survives a shell logout.",
+          "example": "nohup ./backup.sh &"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "name_de": "Text & Daten",
+      "name_en": "Text & Data",
+      "commands": [
+        {
+          "name": "grep",
+          "syntax": "grep [Optionen] Muster Datei",
+          "description_de": "Durchsucht Text zeilenweise nach einem Muster.",
+          "description_en": "Searches text line by line for a pattern.",
+          "example": "grep -ri 'error' /var/log/syslog"
+        },
+        {
+          "name": "sed",
+          "syntax": "sed [Optionen] 'Skript' Datei",
+          "description_de": "Stream-Editor zum Suchen und Ersetzen von Text.",
+          "description_en": "Stream editor for searching and replacing text.",
+          "example": "sed -i 's/foo/bar/g' datei.txt"
+        },
+        {
+          "name": "awk",
+          "syntax": "awk 'Programm' Datei",
+          "description_de": "Mustergesteuerte Sprache zur Textverarbeitung, spaltenbasiert.",
+          "description_en": "Pattern-driven language for column-based text processing.",
+          "example": "awk -F: '{print $1}' /etc/passwd"
+        },
+        {
+          "name": "cut",
+          "syntax": "cut [Optionen] Datei",
+          "description_de": "Extrahiert Spalten oder Zeichenbereiche aus Textzeilen.",
+          "description_en": "Extracts columns or character ranges from text lines.",
+          "example": "cut -d',' -f2 daten.csv"
+        },
+        {
+          "name": "sort",
+          "syntax": "sort [Optionen] Datei",
+          "description_de": "Sortiert die Zeilen einer Textdatei.",
+          "description_en": "Sorts the lines of a text file.",
+          "example": "sort -nr zahlen.txt"
+        },
+        {
+          "name": "uniq",
+          "syntax": "uniq [Optionen] Datei",
+          "description_de": "Entfernt aufeinanderfolgende doppelte Zeilen (vorher sortieren!).",
+          "description_en": "Removes consecutive duplicate lines (sort first!).",
+          "example": "sort datei.txt | uniq -c"
+        },
+        {
+          "name": "wc",
+          "syntax": "wc [Optionen] Datei",
+          "description_de": "Zählt Zeilen, Wörter und Zeichen einer Datei.",
+          "description_en": "Counts lines, words and characters of a file.",
+          "example": "wc -l datei.txt"
+        },
+        {
+          "name": "tail",
+          "syntax": "tail [-f] [-n Zahl] Datei",
+          "description_de": "Zeigt das Ende einer Datei an, mit -f live mitlaufend.",
+          "description_en": "Shows the end of a file, with -f following it live.",
+          "example": "tail -f /var/log/syslog"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "name_de": "Netzwerk",
+      "name_en": "Network",
+      "commands": [
+        {
+          "name": "ping",
+          "syntax": "ping [Optionen] Host",
+          "description_de": "Prüft die Erreichbarkeit eines Hosts via ICMP.",
+          "description_en": "Tests reachability of a host via ICMP.",
+          "example": "ping -c 4 1.1.1.1"
+        },
+        {
+          "name": "curl",
+          "syntax": "curl [Optionen] URL",
+          "description_de": "Übertragt Daten von oder zu einer URL.",
+          "description_en": "Transfers data from or to a URL.",
+          "example": "curl -O https://example.com/datei.zip"
+        },
+        {
+          "name": "wget",
+          "syntax": "wget [Optionen] URL",
+          "description_de": "Lädt Dateien aus dem Web herunter, auch fortsetzbar.",
+          "description_en": "Downloads files from the web, resumable.",
+          "example": "wget -c https://example.com/datei.zip"
+        },
+        {
+          "name": "ssh",
+          "syntax": "ssh [Optionen] user@host",
+          "description_de": "Baut eine verschlüsselte Shell-Verbindung zu einem Host auf.",
+          "description_en": "Opens an encrypted remote shell connection to a host.",
+          "example": "ssh -p 2222 user@server"
+        },
+        {
+          "name": "scp",
+          "syntax": "scp [Optionen] Quelle Ziel",
+          "description_de": "Kopiert Dateien sicher über SSH zwischen Hosts.",
+          "description_en": "Securely copies files over SSH between hosts.",
+          "example": "scp datei.txt user@host:/tmp/"
+        },
+        {
+          "name": "ip",
+          "syntax": "ip [Objekt] [Befehl]",
+          "description_de": "Zeigt und konfiguriert Netzwerkschnittstellen, Adressen und Routen.",
+          "description_en": "Shows and configures network interfaces, addresses and routes.",
+          "example": "ip addr show"
+        }
+      ]
+    },
+    {
+      "id": "archives",
+      "name_de": "Archive & Komprimierung",
+      "name_en": "Archives & Compression",
+      "commands": [
+        {
+          "name": "tar",
+          "syntax": "tar [Optionen] Archiv [Dateien]",
+          "description_de": "Erstellt oder entpackt tar-Archive, oft mit Komprimierung.",
+          "description_en": "Creates or extracts tar archives, often with compression.",
+          "example": "tar -czvf archiv.tar.gz ordner/"
+        },
+        {
+          "name": "zip",
+          "syntax": "zip [Optionen] Archiv Dateien",
+          "description_de": "Erstellt ZIP-Archive.",
+          "description_en": "Creates ZIP archives.",
+          "example": "zip -r archiv.zip ordner/"
+        },
+        {
+          "name": "unzip",
+          "syntax": "unzip [Optionen] Archiv",
+          "description_de": "Entpackt ZIP-Archive.",
+          "description_en": "Extracts ZIP archives.",
+          "example": "unzip archiv.zip -d ziel/"
+        },
+        {
+          "name": "gzip",
+          "syntax": "gzip [Optionen] Datei",
+          "description_de": "Komprimiert eine Datei mit gzip (.gz), Original wird ersetzt.",
+          "description_en": "Compresses a file with gzip (.gz), replacing the original.",
+          "example": "gzip -k datei.txt"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "name_de": "System",
+      "name_en": "System",
+      "commands": [
+        {
+          "name": "uname",
+          "syntax": "uname [Optionen]",
+          "description_de": "Zeigt Systeminformationen wie Kernel-Version und Architektur.",
+          "description_en": "Shows system information such as kernel version and architecture.",
+          "example": "uname -a"
+        },
+        {
+          "name": "free",
+          "syntax": "free [Optionen]",
+          "description_de": "Zeigt Arbeitsspeicher- und Swap-Belegung an.",
+          "description_en": "Shows memory and swap usage.",
+          "example": "free -h"
+        },
+        {
+          "name": "history",
+          "syntax": "history [Optionen]",
+          "description_de": "Zeigt die Befehlshistorie der aktuellen Shell.",
+          "description_en": "Shows the command history of the current shell.",
+          "example": "history | grep ssh",
+          "shell_variants": {
+            "fish": {
+              "syntax": "history [Unterbefehl]",
+              "example": "history search --contains ssh",
+              "note_de": "fish nutzt Unterbefehle wie 'history search' oder 'history delete' statt Optionen.",
+              "note_en": "fish uses subcommands like 'history search' or 'history delete' instead of options."
+            },
+            "dash": {
+              "note_de": "history ist in dash nur eingeschränkt bzw. build-abhängig verfügbar.",
+              "note_en": "history is only available in a limited or build-dependent way in dash."
+            }
+          }
+        },
+        {
+          "name": "chmod",
+          "syntax": "chmod [Optionen] Modus Datei",
+          "description_de": "Ändert die Zugriffsrechte einer Datei oder eines Verzeichnisses.",
+          "description_en": "Changes the access permissions of a file or directory.",
+          "example": "chmod 755 script.sh"
+        },
+        {
+          "name": "chown",
+          "syntax": "chown [Optionen] Eigner[:Gruppe] Datei",
+          "description_de": "Ändert Eigentümer und/oder Gruppe einer Datei.",
+          "description_en": "Changes owner and/or group of a file.",
+          "example": "sudo chown user:group datei.txt"
+        },
+        {
+          "name": "sudo",
+          "syntax": "sudo [Optionen] Befehl",
+          "description_de": "Führt einen Befehl mit den Rechten eines anderen Benutzers (meist root) aus.",
+          "description_en": "Runs a command with the privileges of another user (usually root).",
+          "example": "sudo apt update"
+        },
+        {
+          "name": "alias",
+          "syntax": "alias name='Befehl'",
+          "description_de": "Definiert eine Abkürzung für einen Befehl in der aktuellen Shell.",
+          "description_en": "Defines a shortcut for a command in the current shell.",
+          "example": "alias ll='ls -lah'",
+          "shell_variants": {
+            "fish": {
+              "syntax": "alias name 'Befehl'  (oder name='Befehl' ab Fish ≥3.2)",
+              "example": "alias ll 'ls -lah'"
+            },
+            "dash": {
+              "note_de": "alias ist in dash nur interaktiv verfügbar, nicht in Skripten.",
+              "note_en": "alias is only available interactively in dash, not in scripts."
+            }
+          }
+        },
+        {
+          "name": "export",
+          "syntax": "export VAR=Wert",
+          "description_de": "Setzt eine Umgebungsvariable, die an Kindprozesse vererbt wird.",
+          "description_en": "Sets an environment variable that is inherited by child processes.",
+          "example": "export PATH=\"$PATH:$HOME/bin\"",
+          "shell_variants": {
+            "fish": {
+              "syntax": "set -x VAR Wert",
+              "example": "set -x PATH $PATH $HOME/bin"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
